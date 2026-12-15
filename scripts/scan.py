@@ -79,7 +79,8 @@ def extract_urls(text):
     if not text:
         return []
     urls = URL_PATTERN.findall(text)
-    return [u.rstrip(".,;:!?)") for u in dict.fromkeys(urls) if not any(j in u for j in JUNK)]
+    cleaned = (u.rstrip(".,;:!?)") for u in urls)
+    return [u for u in dict.fromkeys(cleaned) if u and not any(j in u for j in JUNK)]
 
 
 def load_seen():
